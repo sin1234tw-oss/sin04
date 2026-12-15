@@ -430,7 +430,7 @@ function relaxData() {
   return {
     type: 'relax',
     name: document.getElementById('relaxName').value || '未填',
-    store: document.getElementById('relaxStore').value,
+    store: document.getElementById('relaxStore').value || relaxStores[0] || '',
     dateRange: `${monday.getMonth()+1}/${monday.getDate()}-${sunday.getMonth()+1}/${sunday.getDate()}`,
     count, amount, total: count * amount, net: count * amount,
     note: document.getElementById('relaxNote').value.trim()
@@ -558,7 +558,7 @@ function presentCapture(canvas, filename) {
 }
 function captureRelaxBill(d) {
   const money = n => '$' + n.toLocaleString();
-  const W = 900, H = 1080 + (d.note ? 70 : 0);
+  const W = 900, H = 1240 + (d.note ? 70 : 0);
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -614,7 +614,7 @@ function captureBill() {
   if (d.type === 'relax') { captureRelaxBill(d); return; }
   const money = n => '$' + n.toLocaleString();
   const W = 900;
-  const H = 1420 + d.deductions.length * 58 + (d.deductions.length ? 112 : 0) + (d.note ? 70 : 0);
+  const H = 1560 + d.deductions.length * 58 + (d.deductions.length ? 112 : 0) + (d.note ? 70 : 0);
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
