@@ -4,17 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>小信家 - 薪資系統</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+body { background:radial-gradient(ellipse 90% 55% at 50% -5%, #241d10 0%, #0b0a08 55%, #060605 100%); background-attachment:fixed; color:#ece7db; font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; margin:0; padding:12px 10px 20px; display:flex; justify-content:center; }
+.container { width:100%; max-width:480px; }
+.header-en { font-size:10px; letter-spacing:6px; color:#a68f5a; text-align:center; }
+.neon-text-pink { text-align:center; margin:6px 0 16px; font-size:24px; font-weight:700; letter-spacing:10px; padding-bottom:14px; border-bottom:1px solid #3a3122; font-family:'Noto Serif TC','Songti TC',serif; background:linear-gradient(100deg,#8a6d35 0%,#e9d8a6 35%,#fff3d6 50%,#d4af37 65%,#8a6d35 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#e9d8a6; position:relative; }
+.neon-text-pink::after { content:""; position:absolute; left:50%; bottom:-1px; width:56px; height:1px; background:#bfa05a; transform:translateX(-50%); }
+.neon-text-blue { color:#d8c08a; font-size:13px; font-weight:600; letter-spacing:3px; margin-top:18px; margin-bottom:10px; border-left:2px solid #bfa05a; padding-left:9px; }
+.tabs { display:flex; gap:6px; margin-bottom:16px; padding:4px; background:linear-gradient(180deg,#161410,#0d0c0a); border:1px solid #3a3122; border-radius:10px; box-shadow:inset 0 1px 0 rgba(233,216,166,.08); }
+.tabs button { flex:1; padding:9px 2px; font-size:13px; font-weight:600; letter-spacing:1px; color:#9a937f; background:transparent; border:1px solid transparent; border-radius:6px; cursor:pointer; font-family:inherit; }
+.tabs button.active { color:#f0dfae; background:linear-gradient(180deg,#2a2417,#1a1710); border-color:#6b5836; box-shadow:inset 0 -2px 0 #d4af37, 0 4px 14px rgba(0,0,0,.5); }
+.neon-card { background:linear-gradient(165deg,#171510 0%,#0e0d0b 60%); border-radius:12px; padding:18px 15px; border:1px solid #3a3122; box-shadow:0 18px 44px rgba(0,0,0,.65), inset 0 1px 0 rgba(233,216,166,.07); }
+.info-row { display:flex; gap:12px; margin-bottom:15px; }
+.input-group { flex:1; }
+.input-group label { display:block; font-size:12px; letter-spacing:1px; color:#8d8674; margin-bottom:6px; }
+select, input { background:#0c0b09; border:1px solid #33301f; color:#f3eee3; padding:10px; border-radius:7px; width:100%; font-size:15px; box-sizing:border-box; font-family:inherit; }
+select:focus, input:focus { border-color:#8a7440; outline:none; box-shadow:0 0 0 2px rgba(191,160,90,.12); }
+input[type="date"]::-webkit-calendar-picker-indicator { filter:invert(1); cursor:pointer; }
+.days-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.days-grid div { text-align:center; }
+.days-grid label { font-size:11px; color:#8d8674; display:block; margin-bottom:4px; }
+.days-grid input { background:#0c0b0a; border:1px solid #2b2820; color:#e6d3a3; border-radius:6px; text-align:center; padding:7px 0; font-size:14px; }
+.price-row { display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding:11px 12px; background:#0c0b0a; border:1px solid #26231d; border-radius:7px; font-size:14px; letter-spacing:1px; }
+.price-row input { background:none; border:none; border-bottom:1px solid #8a7440; color:#e6d3a3; width:90px; text-align:center; font-size:18px; padding:0; border-radius:0; }
+.report-card { border:1px solid #3a3122; background:linear-gradient(165deg,#1a1710 0%,#0c0b09 55%,#12100c 100%); box-shadow:0 18px 44px rgba(0,0,0,.65), inset 0 1px 0 rgba(233,216,166,.1); }
+pre { white-space:pre-wrap; font-size:14px; line-height:1.8; color:#ece7db; padding:6px; margin:0; font-family:inherit; }
+.btn-main { width:100%; padding:13px; border-radius:7px; border:none; font-size:15px; font-weight:600; letter-spacing:3px; margin-top:12px; cursor:pointer; font-family:inherit; }
+.neon-bg-pink { background:transparent; color:#d8c08a; border:1px solid #4a3f28; }
+.neon-bg-blue { background:linear-gradient(100deg,#9a7b3f 0%,#e9d8a6 45%,#c9a45c 70%,#8a6d35 100%); color:#1c1505; box-shadow:0 8px 22px rgba(212,175,55,.18), inset 0 1px 0 rgba(255,243,214,.65); }
+.hidden { display:none; }
+.deduction-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.deduction-row span { flex:1; font-size:14px; }
+.deduction-row input { flex:1; }
+.deduction-row button { background:none; border:1px solid #2c2820; color:#8d8674; border-radius:4px; padding:10px 12px; cursor:pointer; }
+.bill-title { text-align:center; font-size:19px; font-weight:700; letter-spacing:4px; font-family:'Noto Serif TC','Songti TC',serif; background:linear-gradient(100deg,#8a6d35,#e9d8a6 45%,#fff3d6 55%,#d4af37); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#e9d8a6; padding-bottom:12px; border-bottom:1px solid #3a3122; position:relative; }
+.bill-title::after { content:""; position:absolute; left:50%; bottom:-1px; width:56px; height:1px; background:#bfa05a; transform:translateX(-50%); }
+.bill-title .en { display:block; font-size:9px; letter-spacing:4px; color:#8d8674; margin-bottom:4px; font-weight:400; }
+.bill-row { display:flex; justify-content:space-between; padding:8px 2px; font-size:14px; border-bottom:1px solid #27231a; }
+.bill-row .label { color:#8d8674; letter-spacing:2px; }
+.bill-row .value { color:#f5efe0; }
+.bill-section { font-size:12px; letter-spacing:4px; color:#c9a45c; margin:18px 0 8px; display:flex; align-items:center; gap:10px; }
+.bill-section::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#4a3f28,transparent); }
+.bill-days { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; }
+.bill-days .day { background:linear-gradient(180deg,#171410,#0c0b09); border:1px solid #3a3122; border-radius:6px; padding:8px 0; box-shadow:inset 0 1px 0 rgba(233,216,166,.08); }
+.bill-days .dow { font-size:11px; color:#8d8674; }
+.bill-days .units { font-size:16px; color:#e6d3a3; font-weight:700; margin-top:2px; }
+.bill-days .rest { color:#5d5747; }
+.bill-total { display:flex; justify-content:space-between; align-items:baseline; margin-top:16px; padding-top:14px; border-top:1px solid #3a3122; font-size:16px; font-weight:700; letter-spacing:2px; }
+.bill-total .num { font-size:28px; background:linear-gradient(100deg,#9a7b3f,#fff3d6 50%,#d4af37); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#e9d8a6; }
+.bill-note { text-align:center; margin-top:20px; padding-top:16px; border-top:1px solid #3a3122; position:relative; }
+.bill-note::before { content:"✦"; position:absolute; top:-9px; left:50%; transform:translateX(-50%); background:#111009; padding:0 10px; color:#bfa05a; font-size:12px; }
+.bill-note .main { font-size:16px; font-weight:700; letter-spacing:4px; color:#e6d3a3; }
+.bill-note .sub { font-size:13px; letter-spacing:2px; color:#a79d86; line-height:2; margin-top:6px; }
+.history-title { text-align:center; font-size:16px; font-weight:700; letter-spacing:3px; color:#f5efe0; padding-bottom:12px; border-bottom:1px solid #3a3122; position:relative; margin-bottom:14px; }
+.history-title::after { content:""; position:absolute; left:50%; bottom:-1px; width:56px; height:1px; background:#bfa05a; transform:translateX(-50%); }
+.history-card { background:#0a0a0a; border:1px solid #2c2820; border-left:3px solid #bfa05a; border-radius:4px; padding:12px 14px; margin-bottom:10px; }
+.history-head { display:flex; justify-content:space-between; align-items:baseline; }
+.history-name { font-size:16px; font-weight:700; color:#f5efe0; letter-spacing:1px; }
+.history-net { font-size:18px; font-weight:700; color:#e6d3a3; }
+.history-meta { font-size:12px; color:#8d8674; letter-spacing:1px; margin-top:4px; }
+.history-card details { margin-top:10px; }
+.history-card summary { font-size:12px; letter-spacing:2px; color:#a79d86; cursor:pointer; }
+.history-card pre { font-size:13px; line-height:1.7; color:#ece7db; padding:10px 0 0; }
+.history-del { margin-top:10px; background:none; border:1px solid #2c2820; color:#8d8674; border-radius:4px; padding:6px 14px; font-size:12px; letter-spacing:1px; cursor:pointer; font-family:inherit; }
+.history-empty { text-align:center; color:#8d8674; font-size:14px; letter-spacing:2px; padding:28px 0; }
+.footer { text-align:center; font-size:13px; letter-spacing:3px; color:#bfa05a; margin-top:16px; }
+    </style>
 </head>
 <body>
 
     <div class="container">
         <header>
-            <h1 class="neon-text-pink">✨ 小信家 ✨</h1>
+            <div class="header-en">SALARY SYSTEM</div>
+            <h1 class="neon-text-pink">小信家</h1>
         </header>
 
         <nav class="tabs">
             <button onclick="switchMode('club')" id="tab-club" class="active">酒店模式</button>
+            <button onclick="switchMode('relax')" id="tab-relax">紓壓模式</button>
             <button onclick="switchMode('report')" id="tab-report">薪資單</button>
             <button onclick="switchMode('history')" id="tab-history">歷史紀錄</button>
         </nav>
@@ -23,12 +90,11 @@
             <div class="info-row">
                 <div class="input-group">
                     <label>選擇店家</label>
-                    <select id="storeName" onchange="calculate()">
+                    <select id="storeName" onchange="renderDeductions();calculate()">
                         <option value="威士登">威士登 (內建5%)</option>
                         <option value="皇家">皇家</option>
                         <option value="特南斯">特南斯</option>
                         <option value="首席">首席</option>
-                        <option value="其他">其他</option>
                     </select>
                 </div>
                 <div class="input-group">
@@ -37,13 +103,19 @@
                 </div>
             </div>
 
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+                <input type="text" id="customStore" placeholder="新增店家名稱" style="flex:1;padding:7px 10px;font-size:13px;" onkeydown="if(event.key==='Enter')addCustomStore()">
+                <button type="button" onclick="addCustomStore()" style="padding:0 12px;background:transparent;color:#a79d86;border:1px solid #2c2820;border-radius:4px;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:inherit;">新增店家</button>
+            </div>
+            <button type="button" onclick="toggleStoreEdit()" style="display:block;margin:-6px 0 12px auto;background:none;border:none;color:#8d8674;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:inherit;">編輯店家</button>
+            <div id="storeEdit" style="display:none;margin-bottom:15px;"></div>
             <div class="input-group">
                 <label>日期</label>
-                <input type="date" id="weekMonday" onchange="calculate()">
+                <input type="date" id="weekMonday" value="2026-12-14" onchange="calculate()">
             </div>
 
             <h3 class="section-title neon-text-blue">每日節數統計</h3>
-            <div class="days-grid" id="daysGrid"></div>
+            <div class="days-grid" id="daysGrid"><div><label>週一</label><input type="number" id="day0" value="0" min="0" oninput="calculate()" onchange="calculate()"></div><div><label>週二</label><input type="number" id="day1" value="0" min="0" oninput="calculate()" onchange="calculate()"></div><div><label>週三</label><input type="number" id="day2" value="0" min="0" oninput="calculate()" onchange="calculate()"></div><div><label>週四</label><input type="number" id="day3" value="0" min="0" oninput="calculate()" onchange="calculate()"></div><div><label>週五</label><input type="number" id="day4" value="0" min="0" oninput="calculate()" onchange="calculate()"></div><div><label>週六</label><input type="number" id="day5" value="0" min="0" oninput="calculate()" onchange="calculate()"></div><div><label>週日</label><input type="number" id="day6" value="0" min="0" oninput="calculate()" onchange="calculate()"></div></div>
 
             <div class="price-row">
                 <span>每節檯價</span>
@@ -51,31 +123,547 @@
             </div>
 
             <h3 class="section-title neon-text-blue">扣項明細 (雜支)</h3>
-            <select onchange="addDeductionFromSelect(this)" style="margin-bottom:15px; width:100%; padding:10px; background:#222; color:#fff; border:1px solid #444;">
-                <option value="">+ 新增扣項</option>
-                <option value="髮妝">髮妝</option>
-                <option value="餐點">餐點</option>
-                <option value="預支">預支</option>
-                <option value="清潔費">清潔費</option>
-                <option value="稅金">稅金</option>
-                <option value="衣服">衣服</option>
-            </select>
-            <div id="deductionArea"></div>
+            <div style="display:flex;gap:8px;margin-bottom:15px;">
+                <input type="text" id="customDeduction" placeholder="自己填扣項，如：髮妝" style="flex:1;" onkeydown="if(event.key==='Enter')addCustomDeduction()">
+                <button type="button" onclick="addCustomDeduction()" style="padding:0 18px;background:transparent;color:#e8cf8f;border:1px solid #8a6d2f;border-radius:4px;font-size:14px;letter-spacing:2px;cursor:pointer;font-family:inherit;">新增</button>
+            </div>
+            <div id="deductionArea"><div class="deduction-row"><span>稅金(自動5%)</span><input type="number" id="taxAmount" value="0" disabled style="color:#e8cf8f;font-weight:700;"></div></div>
 
+            <div class="input-group" style="margin-top:16px;">
+                <label>備註</label>
+                <input type="text" id="clubNote" placeholder="自己填備註，沒有就不用填" oninput="calculate()">
+            </div>
             <button onclick="switchMode('report')" class="btn-main neon-bg-blue" style="margin-top:20px; width:100%;">產生薪資單</button>
+        </main>
+
+        <main id="relax-section" class="neon-card hidden">
+            <div class="info-row">
+                <div class="input-group">
+                    <label>選擇店家</label>
+                    <select id="relaxStore"></select>
+                </div>
+                <div class="input-group">
+                    <label>公關藝名</label>
+                    <input type="text" id="relaxName" placeholder="輸入藝名..." oninput="calculateRelax()">
+                </div>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <input type="text" id="customRelaxStore" placeholder="新增紓壓店家" style="flex:1;padding:7px 10px;font-size:13px;" onkeydown="if(event.key==='Enter')addRelaxStore()">
+                <button type="button" onclick="addRelaxStore()" style="padding:0 12px;background:transparent;color:#a79d86;border:1px solid #2c2820;border-radius:4px;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:inherit;">新增店家</button>
+            </div>
+            <button type="button" onclick="toggleRelaxStoreEdit()" style="display:block;margin:-2px 0 10px auto;background:none;border:none;color:#8d8674;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:inherit;">編輯店家</button>
+            <div id="relaxStoreEdit" style="display:none;margin-bottom:12px;"></div>
+            <div class="input-group">
+                <label>日期（週一到週日）</label>
+                <input type="date" id="relaxMonday" value="2026-12-14" onchange="calculateRelax()">
+            </div>
+            <h3 class="section-title neon-text-blue">後退獎金</h3>
+            <div class="info-row">
+                <div class="input-group">
+                    <label>總數</label>
+                    <input type="number" id="relaxCount" value="0" min="0" oninput="calculateRelax()">
+                </div>
+                <div class="input-group">
+                    <label>金額</label>
+                    <input type="number" id="relaxAmount" value="500" min="0" oninput="calculateRelax()">
+                </div>
+            </div>
+            <div class="price-row">
+                <span>後退獎金總計</span>
+                <span id="relaxTotal" style="color:#e8cf8f;font-size:20px;font-weight:700;">$0</span>
+            </div>
+            <div class="input-group" style="margin-top:16px;">
+                <label>備註</label>
+                <input type="text" id="relaxNote" placeholder="自己填備註，沒有就不用填">
+            </div>
+            <button onclick="generateRelaxBill()" class="btn-main neon-bg-blue" style="margin-top:20px; width:100%;">產生薪資單</button>
         </main>
 
         <section id="report-section" class="hidden">
             <div class="neon-card report-card">
-                <pre id="finalBill"></pre>
+                <div id="finalBill"></div>
             </div>
             <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
-                <button onclick="copyBill()" class="btn-main neon-bg-pink">複製明細</button>
+                <button onclick="captureBill()" class="btn-main neon-bg-pink">截圖</button>
                 <button onclick="saveSalaryRecord()" class="btn-main neon-bg-blue">保存本次紀錄</button>
             </div>
+            <div class="footer">SIN 製作</div>
         </section>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+let deductions = [{ name:'稅金', amount:0 }];
+const days = ['一','二','三','四','五','六','日'];
+let currentBillText = '';
+let lastBillData = null;
+let stores = ['威士登','皇家','特南斯','首席'];
+try {
+  const saved = JSON.parse(localStorage.getItem('salaryStores') || 'null');
+  if (Array.isArray(saved) && saved.length) stores = saved;
+} catch (e) {}
+function saveStores() {
+  try { localStorage.setItem('salaryStores', JSON.stringify(stores)); } catch (e) {}
+}
+function renderStores(selected) {
+  const select = document.getElementById('storeName');
+  select.innerHTML = stores.map(name =>
+    `<option value="${name}">${name}${name === '威士登' ? ' (內建5%)' : ''}</option>`).join('');
+  if (selected && stores.includes(selected)) select.value = selected;
+
+  renderStoreEdit();
+}
+function renderStoreEdit() {
+  document.getElementById('storeEdit').innerHTML = stores.map((name, i) =>
+    `<div class="deduction-row"><span>${name}</span>` +
+    `<button type="button" onclick="deleteStore(${i})">✕</button></div>`).join('');
+}
+function toggleStoreEdit() {
+  const el = document.getElementById('storeEdit');
+  el.style.display = el.style.display === 'none' ? '' : 'none';
+  renderStoreEdit();
+}
+function deleteStore(index) {
+  if (stores.length <= 1) return;
+  stores.splice(index, 1);
+  saveStores();
+  document.getElementById('relaxMonday').value = `${year}-${month}-${date}`;
+  renderStores();
+  renderRelaxStores();
+  renderDeductions();
+  calculate();
+}
+function addCustomStore() {
+  const input = document.getElementById('customStore');
+  const name = input.value.trim();
+  if (!name) return;
+  if (!stores.includes(name)) {
+    stores.push(name);
+    saveStores();
+  }
+  input.value = '';
+  renderStores(name);
+  renderDeductions();
+  calculate();
+}
+function init() {
+  let d = new Date();
+  let day = d.getDay();
+  let diff = d.getDate() - (day === 0 ? 6 : day - 1);
+  d.setDate(diff);
+  let year = d.getFullYear();
+  let month = String(d.getMonth() + 1).padStart(2, '0');
+  let date = String(d.getDate()).padStart(2, '0');
+  document.getElementById('weekMonday').value = `${year}-${month}-${date}`;
+  renderStores();
+  renderDeductions();
+  calculate();
+}
+function addCustomDeduction() {
+  const input = document.getElementById('customDeduction');
+  const name = input.value.trim();
+  if (name && !deductions.find(d => d.name === name)) {
+    deductions.push({ name, amount: 0 });
+  }
+  input.value = '';
+  renderDeductions();
+  calculate();
+}
+function addDeductionFromSelect(select) {
+  if (select.value && !deductions.find(d => d.name === select.value)) {
+    deductions.push({ name: select.value, amount: 0 });
+  }
+  select.value = "";
+  renderDeductions();
+  calculate();
+}
+function renderDeductions() {
+  const area = document.getElementById('deductionArea');
+  const store = document.getElementById('storeName').value;
+  area.innerHTML = '';
+  deductions.forEach((d, i) => {
+    let isTax = (d.name === '稅金' && store === '威士登');
+    area.innerHTML += `<div class="deduction-row"><span>${d.name}${isTax ? '(自動5%)' : ''}</span>` +
+      `<input type="number" ${isTax ? 'id="taxAmount" disabled style="color:#e8cf8f;font-weight:700;"' : ''} value="${d.amount}" oninput="deductions[${i}].amount=Number(this.value)||0;calculate()">` +
+      `${!isTax ? `<button onclick="deductions.splice(${i},1);renderDeductions();calculate()">✕</button>` : ''}</div>`;
+  });
+}
+function calculate() {
+  let totalUnits = 0, dailyDetail = "";
+  for (let i = 0; i < 7; i++) {
+    let val = Number(document.getElementById(`day${i}`).value) || 0;
+    totalUnits += val;
+    dailyDetail += `${days[i]}：${val > 0 ? val : '休'}\n`;
+  }
+  let [y, m, d] = document.getElementById('weekMonday').value.split('-').map(Number);
+  let monday = new Date(y, m - 1, d);
+  const dow = monday.getDay();
+  monday.setDate(monday.getDate() - (dow === 0 ? 6 : dow - 1));
+  let sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  let dateRange = `${(monday.getMonth()+1)}/${monday.getDate()}-${(sunday.getMonth()+1)}/${sunday.getDate()}`;
+  let price = Number(document.getElementById('unitPrice').value);
+  let subtotal = totalUnits * price;
+  const store = document.getElementById('storeName').value;
+  deductions.forEach(d => {
+    if (d.name === '稅金' && store === '威士登')
+      d.amount = (subtotal > 0) ? Math.max(800, Math.min(3500, Math.round(subtotal * 0.05))) : 0;
+  });
+  const taxInput = document.getElementById('taxAmount');
+  if (taxInput) taxInput.value = (deductions.find(d => d.name === '稅金') || {}).amount || 0;
+  let totalDeduction = deductions.reduce((s, d) => s + d.amount, 0);
+  const money = n => '$' + n.toLocaleString();
+  let bill = `小信家｜每週薪資明細\n`;
+  bill += `━━━━━━━━━━━━━━\n`;
+  bill += `藝名　${document.getElementById('name').value || '未填'}\n`;
+  bill += `店家　${store}\n`;
+  bill += `週期　${dateRange}\n`;
+  bill += `━━━━━━━━━━━━━━\n`;
+  bill += `【每日節數】\n${dailyDetail}`;
+  bill += `━━━━━━━━━━━━━━\n`;
+  bill += `總節數　${totalUnits} 節\n`;
+  bill += `每節檯價　${money(price)}\n`;
+  bill += `應領金額　${money(subtotal)}\n`;
+  const activeDeductions = deductions.filter(d => d.amount > 0);
+  if (activeDeductions.length) {
+    bill += `━━━━━━━━━━━━━━\n`;
+    bill += `【扣項明細】\n`;
+    activeDeductions.forEach(d => { bill += `${d.name}　-${money(d.amount)}\n`; });
+    bill += `扣項合計　-${money(totalDeduction)}\n`;
+  }
+  bill += `━━━━━━━━━━━━━━\n`;
+  bill += `實領金額　${money(subtotal - totalDeduction)}\n`;
+  const clubNote = document.getElementById('clubNote').value.trim();
+  if (clubNote) bill += `━━━━━━━━━━━━━━\n備註　${clubNote}\n`;
+  bill += `━━━━━━━━━━━━━━\n`;
+  bill += `辛苦囉！\n現在的努力都是未來的果實！\n加油！愛自己！`;
+  currentBillText = bill;
+  lastBillData = {
+    name: document.getElementById('name').value || '未填', store, dateRange,
+    daily: days.map((day, i) => Number(document.getElementById(`day${i}`).value) || 0),
+    totalUnits, price, subtotal,
+    deductions: activeDeductions.map(d => ({ name: d.name, amount: d.amount })),
+    totalDeduction, net: subtotal - totalDeduction, note: clubNote
+  };
+  const dailyCells = days.map((day, i) => {
+    const val = Number(document.getElementById(`day${i}`).value) || 0;
+    return `<div class="day"><div class="dow">週${day}</div><div class="units ${val ? '' : 'rest'}">${val || '休'}</div></div>`;
+  }).join('');
+  const deductionRows = activeDeductions.map(d =>
+    `<div class="bill-row"><span class="label">${d.name}</span><span class="value">-${money(d.amount)}</span></div>`).join('');
+  document.getElementById('finalBill').innerHTML =
+    `<div class="bill-title"><span class="en">WEEKLY SALARY</span>小信家｜每週薪資明細</div>` +
+    `<div class="bill-row"><span class="label">藝名</span><span class="value">${document.getElementById('name').value || '未填'}</span></div>` +
+    `<div class="bill-row"><span class="label">店家</span><span class="value">${store}</span></div>` +
+    `<div class="bill-row"><span class="label">週期</span><span class="value">${dateRange}</span></div>` +
+    `<div class="bill-section">每日節數</div><div class="bill-days">${dailyCells}</div>` +
+    `<div class="bill-section">薪資計算</div>` +
+    `<div class="bill-row"><span class="label">總節數</span><span class="value">${totalUnits} 節</span></div>` +
+    `<div class="bill-row"><span class="label">每節檯價</span><span class="value">${money(price)}</span></div>` +
+    `<div class="bill-row"><span class="label">應領金額</span><span class="value">${money(subtotal)}</span></div>` +
+    (activeDeductions.length
+      ? `<div class="bill-section">扣項明細</div>${deductionRows}` +
+        `<div class="bill-row"><span class="label">扣項合計</span><span class="value">-${money(totalDeduction)}</span></div>`
+      : '') +
+    `<div class="bill-total"><span>實領金額</span><span class="num">${money(subtotal - totalDeduction)}</span></div>` +
+    (lastBillData.note ? `<div class="bill-row" style="margin-top:12px;"><span class="label">備註</span><span class="value">${lastBillData.note}</span></div>` : '') +
+    `<div class="bill-note"><div class="main">辛苦囉！</div><div class="sub">現在的努力，都是未來的果實<br>加油！愛自己！</div></div>`;
+}
+let relaxStores = ['愛寶','潘朵拉','手中情','樂鑽'];
+try {
+  const savedRelax = JSON.parse(localStorage.getItem('salaryRelaxStores') || 'null');
+  if (Array.isArray(savedRelax) && savedRelax.length) relaxStores = savedRelax;
+} catch (e) {}
+function saveRelaxStores() {
+  try { localStorage.setItem('salaryRelaxStores', JSON.stringify(relaxStores)); } catch (e) {}
+}
+function renderRelaxStores(selected) {
+  const select = document.getElementById('relaxStore');
+  if (!select) return;
+  select.innerHTML = relaxStores.map(name => `<option value="${name}">${name}</option>`).join('');
+  if (selected && relaxStores.includes(selected)) select.value = selected;
+  document.getElementById('relaxStoreEdit').innerHTML = relaxStores.map((name, i) =>
+    `<div class="deduction-row" style="margin-bottom:6px;"><span style="font-size:13px;">${name}</span>` +
+    `<button type="button" onclick="deleteRelaxStore(${i})" style="padding:6px 10px;">✕</button></div>`).join('');
+}
+function toggleRelaxStoreEdit() {
+  const el = document.getElementById('relaxStoreEdit');
+  el.style.display = el.style.display === 'none' ? '' : 'none';
+  renderRelaxStores(document.getElementById('relaxStore').value);
+}
+function deleteRelaxStore(index) {
+  if (relaxStores.length <= 1) return;
+  relaxStores.splice(index, 1);
+  saveRelaxStores();
+  renderRelaxStores();
+  calculateRelax();
+}
+function addRelaxStore() {
+  const input = document.getElementById('customRelaxStore');
+  const name = input.value.trim();
+  if (!name) return;
+  if (!relaxStores.includes(name)) {
+    relaxStores.push(name);
+    saveRelaxStores();
+  }
+  input.value = '';
+  renderRelaxStores(name);
+  calculateRelax();
+}
+function relaxData() {
+  let [y, m, d] = document.getElementById('relaxMonday').value.split('-').map(Number);
+  let monday = new Date(y, m - 1, d);
+  const dow = monday.getDay();
+  monday.setDate(monday.getDate() - (dow === 0 ? 6 : dow - 1));
+  let sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  const count = Number(document.getElementById('relaxCount').value) || 0;
+  const amount = Number(document.getElementById('relaxAmount').value) || 0;
+  return {
+    type: 'relax',
+    name: document.getElementById('relaxName').value || '未填',
+    store: document.getElementById('relaxStore').value,
+    dateRange: `${monday.getMonth()+1}/${monday.getDate()}-${sunday.getMonth()+1}/${sunday.getDate()}`,
+    count, amount, total: count * amount, net: count * amount,
+    note: document.getElementById('relaxNote').value.trim()
+  };
+}
+function calculateRelax() {
+  const d = relaxData();
+  document.getElementById('relaxTotal').textContent = '$' + d.total.toLocaleString();
+}
+function generateRelaxBill() {
+  const d = relaxData();
+  const money = n => '$' + n.toLocaleString();
+  lastBillData = d;
+  currentBillText = `小信家｜獎金明細\n━━━━━━━━━━━━━━\n藝名　${d.name}\n店家　${d.store}\n週期　${d.dateRange}\n━━━━━━━━━━━━━━\n【後退獎金】\n總數　${d.count}\n金額　${money(d.amount)}\n━━━━━━━━━━━━━━\n實領金額　${money(d.total)}\n${d.note ? '━━━━━━━━━━━━━━\n備註　' + d.note + '\n' : ''}━━━━━━━━━━━━━━\n辛苦囉！\n現在的努力，都是未來的果實！\n加油！愛自己！`;
+  document.getElementById('finalBill').innerHTML =
+    `<div class="bill-title"><span class="en">RELAX BONUS</span>小信家｜獎金明細</div>` +
+    `<div class="bill-row"><span class="label">藝名</span><span class="value">${d.name}</span></div>` +
+    `<div class="bill-row"><span class="label">店家</span><span class="value">${d.store}</span></div>` +
+    `<div class="bill-row"><span class="label">週期</span><span class="value">${d.dateRange}</span></div>` +
+    `<div class="bill-section">後退獎金</div>` +
+    `<div class="bill-row"><span class="label">總數</span><span class="value">${d.count}</span></div>` +
+    `<div class="bill-row"><span class="label">金額</span><span class="value">${money(d.amount)}</span></div>` +
+    `<div class="bill-row"><span class="label">計算</span><span class="value">${d.count} x ${money(d.amount)}</span></div>` +
+    `<div class="bill-total"><span>實領金額</span><span class="num">${money(d.total)}</span></div>` +
+    (d.note ? `<div class="bill-row" style="margin-top:12px;"><span class="label">備註</span><span class="value">${d.note}</span></div>` : '') +
+    `<div class="bill-note"><div class="main">辛苦囉！</div><div class="sub">現在的努力，都是未來的果實<br>加油！愛自己！</div></div>`;
+  switchMode('report');
+  document.getElementById('tab-report').classList.add('active');
+}
+function switchMode(m) {
+  document.getElementById('tab-club').classList.toggle('active', m === 'club');
+  document.getElementById('tab-relax').classList.toggle('active', m === 'relax');
+  document.getElementById('tab-report').classList.toggle('active', m === 'report');
+  document.getElementById('tab-history').classList.toggle('active', m === 'history');
+  document.getElementById('input-section').classList.toggle('hidden', m !== 'club');
+  document.getElementById('relax-section').classList.toggle('hidden', m !== 'relax');
+  document.getElementById('report-section').classList.toggle('hidden', m !== 'report' && m !== 'history');
+  if (m === 'history') showHistory();
+  if (m === 'report' && (!lastBillData || lastBillData.type !== 'relax')) calculate();
+}
+function saveSalaryRecord() {
+  let history = JSON.parse(localStorage.getItem('salaryHistory') || '[]');
+  history.push({ date: new Date().getTime(), content: currentBillText, data: lastBillData });
+  localStorage.setItem('salaryHistory', JSON.stringify(history));
+  document.getElementById('finalBill').innerHTML += '<div class="history-empty">紀錄已保存</div>';
+}
+function showHistory() {
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem('salaryHistory') || '[]'); } catch (e) {}
+  let reportArea = document.getElementById('finalBill');
+  if (history.length === 0) {
+    reportArea.innerHTML = '<div class="history-title">歷史紀錄</div><div class="history-empty">目前沒有紀錄</div>';
+    return;
+  }
+  const money = n => '$' + Number(n || 0).toLocaleString();
+  const pick = (text, label) => {
+    const match = (text || '').match(new RegExp(label + '[\\s　]+([^\\n]+)'));
+    return match ? match[1].trim() : '';
+  };
+  reportArea.innerHTML = '<div class="history-title"><span style="display:block;font-size:9px;letter-spacing:4px;color:#8d8674;font-weight:400;margin-bottom:4px;">SALARY HISTORY</span>歷史紀錄</div>' +
+    history.slice().reverse().map((h, revIndex) => {
+      const i = history.length - 1 - revIndex;
+      const d = h.data || {};
+      const name = d.name || pick(h.content, '藝名') || '未填';
+      const store = d.store || pick(h.content, '店家');
+      const period = d.dateRange || pick(h.content, '週期');
+      const net = d.net != null ? money(d.net) : pick(h.content, '實領金額');
+      let detail = '';
+      if (d.type === 'relax') {
+        detail = '<div class="bill-section">後退獎金</div>' +
+          `<div class="bill-row"><span class="label">總數</span><span class="value">${d.count}</span></div>` +
+          `<div class="bill-row"><span class="label">金額</span><span class="value">${money(d.amount)}</span></div>` +
+          `<div class="bill-row"><span class="label">計算</span><span class="value">${d.count} x ${money(d.amount)}</span></div>` +
+          `<div class="bill-total"><span>實領金額</span><span class="num">${money(d.total)}</span></div>` +
+          (d.note ? `<div class="bill-row" style="margin-top:12px;"><span class="label">備註</span><span class="value">${d.note}</span></div>` : '');
+      } else if (d.daily) {
+        detail += '<div class="bill-section">每日節數</div><div class="bill-days">' +
+          d.daily.map((val, dayIndex) =>
+            `<div class="day"><div class="dow">週${days[dayIndex]}</div><div class="units ${val ? '' : 'rest'}">${val || '休'}</div></div>`).join('') + '</div>';
+        detail += '<div class="bill-section">薪資計算</div>' +
+          `<div class="bill-row"><span class="label">總節數</span><span class="value">${d.totalUnits} 節</span></div>` +
+          `<div class="bill-row"><span class="label">每節檯價</span><span class="value">${money(d.price)}</span></div>` +
+          `<div class="bill-row"><span class="label">應領金額</span><span class="value">${money(d.subtotal)}</span></div>`;
+        if (d.deductions && d.deductions.length) {
+          detail += '<div class="bill-section">扣項明細</div>' +
+            d.deductions.map(item =>
+              `<div class="bill-row"><span class="label">${item.name}</span><span class="value">-${money(item.amount)}</span></div>`).join('') +
+            `<div class="bill-row"><span class="label">扣項合計</span><span class="value">-${money(d.totalDeduction)}</span></div>`;
+        }
+        detail += `<div class="bill-total"><span>實領金額</span><span class="num">${money(d.net)}</span></div>` +
+          (d.note ? `<div class="bill-row" style="margin-top:12px;"><span class="label">備註</span><span class="value">${d.note}</span></div>` : '');
+      } else {
+        detail = `<pre>${h.content || ''}</pre>`;
+      }
+      return `<div class="history-card">` +
+        `<div class="history-head"><span class="history-name">${name}</span><span class="history-net">${net}</span></div>` +
+        `<div class="history-meta">${store}　${period}　保存於 ${new Date(h.date).toLocaleDateString()}</div>` +
+        `<details><summary>展開明細</summary>${detail}</details>` +
+        `<button class="history-del" onclick="deleteSingleRecord(${i})">刪除這筆</button></div>`;
+    }).join('');
+}
+function deleteSingleRecord(index) {
+
+  let history = JSON.parse(localStorage.getItem('salaryHistory') || '[]');
+  history.splice(index, 1);
+  localStorage.setItem('salaryHistory', JSON.stringify(history));
+  showHistory();
+}
+function captureRelaxBill(d) {
+  const money = n => '$' + n.toLocaleString();
+  const W = 900, H = 1080 + (d.note ? 70 : 0);
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const bgGrad = ctx.createRadialGradient(W/2, 0, 80, W/2, 0, H);
+  bgGrad.addColorStop(0, '#2a2113'); bgGrad.addColorStop(0.55, '#0d0c0a'); bgGrad.addColorStop(1, '#060605');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#100f0d'; ctx.fillRect(40, 40, W - 80, H - 80);
+  ctx.strokeStyle = '#6b5836'; ctx.strokeRect(40, 40, W - 80, H - 80);
+  ctx.strokeStyle = '#2e281b'; ctx.strokeRect(52, 52, W - 104, H - 104);
+  let y = 120;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8d8674'; ctx.font = '20px sans-serif';
+  ctx.fillText('R E L A X   B O N U S', W / 2, y); y += 56;
+  const titleGrad = ctx.createLinearGradient(180, 0, W - 180, 0);
+  titleGrad.addColorStop(0, '#8a6d35'); titleGrad.addColorStop(0.45, '#fff3d6'); titleGrad.addColorStop(0.65, '#d4af37'); titleGrad.addColorStop(1, '#8a6d35');
+  ctx.fillStyle = titleGrad; ctx.font = 'bold 42px serif';
+  ctx.fillText('小信家｜獎金明細', W / 2, y); y += 34;
+  ctx.fillStyle = '#3a3122'; ctx.fillRect(90, y, W - 180, 2);
+  ctx.fillStyle = '#c9a45c'; ctx.fillRect(W / 2 - 60, y, 120, 2); y += 70;
+  const row = (label, value) => {
+    ctx.textAlign = 'left'; ctx.fillStyle = '#8d8674'; ctx.font = '28px sans-serif';
+    ctx.fillText(label, 100, y);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#f5efe0'; ctx.font = '30px sans-serif';
+    ctx.fillText(value, W - 100, y); y += 62;
+  };
+  row('藝名', d.name); row('店家', d.store); row('週期', d.dateRange);
+  y += 20;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#e8cf8f'; ctx.font = 'bold 24px sans-serif';
+  ctx.fillText('後退獎金', 100, y); y += 56;
+  row('總數', String(d.count));
+  row('金額', money(d.amount));
+  row('計算', `${d.count} x ${money(d.amount)}`);
+  y += 24;
+  ctx.fillStyle = '#3a3122'; ctx.fillRect(90, y, W - 180, 2); y += 80;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#f5efe0'; ctx.font = 'bold 34px sans-serif';
+  ctx.fillText('實領金額', 100, y);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#e8cf8f'; ctx.font = 'bold 56px sans-serif';
+  ctx.fillText(money(d.total), W - 100, y); y += 96;
+  if (d.note) row('備註', d.note);
+  ctx.fillStyle = '#3a3122'; ctx.fillRect(90, y, W - 180, 2);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#c9a45c'; ctx.font = '24px sans-serif';
+  ctx.fillText('✦', W / 2, y + 8); y += 76;
+  ctx.fillStyle = '#e8cf8f'; ctx.font = 'bold 34px sans-serif';
+  ctx.fillText('辛 苦 囉 ！', W / 2, y); y += 56;
+  ctx.fillStyle = '#a79d86'; ctx.font = '27px sans-serif';
+  ctx.fillText('現在的努力，都是未來的果實', W / 2, y); y += 52;
+  ctx.fillText('加油！愛自己！', W / 2, y);
+  const link = document.createElement('a');
+  link.download = `小信家後退獎金-${d.name}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+function captureBill() {
+  if (!lastBillData) calculate();
+  const d = lastBillData;
+  if (d.type === 'relax') { captureRelaxBill(d); return; }
+  const money = n => '$' + n.toLocaleString();
+  const W = 900;
+  const H = 1420 + d.deductions.length * 58 + (d.deductions.length ? 112 : 0) + (d.note ? 70 : 0);
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const bgGrad = ctx.createRadialGradient(W/2, 0, 80, W/2, 0, H);
+  bgGrad.addColorStop(0, '#2a2113'); bgGrad.addColorStop(0.55, '#0d0c0a'); bgGrad.addColorStop(1, '#060605');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#100f0d'; ctx.fillRect(40, 40, W - 80, H - 80);
+  ctx.strokeStyle = '#6b5836'; ctx.strokeRect(40, 40, W - 80, H - 80);
+  ctx.strokeStyle = '#2e281b'; ctx.strokeRect(52, 52, W - 104, H - 104);
+  let y = 110;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8d8674'; ctx.font = '20px sans-serif';
+  ctx.fillText('W E E K L Y   S A L A R Y', W / 2, y); y += 52;
+  const titleGrad = ctx.createLinearGradient(180, 0, W - 180, 0);
+  titleGrad.addColorStop(0, '#8a6d35'); titleGrad.addColorStop(0.45, '#fff3d6'); titleGrad.addColorStop(0.65, '#d4af37'); titleGrad.addColorStop(1, '#8a6d35');
+  ctx.fillStyle = titleGrad; ctx.font = 'bold 42px serif';
+  ctx.fillText('小信家｜每週薪資明細', W / 2, y); y += 30;
+  ctx.fillStyle = '#3a3122'; ctx.fillRect(90, y, W - 180, 2);
+  ctx.fillStyle = '#c9a45c'; ctx.fillRect(W / 2 - 60, y, 120, 2); y += 58;
+  const row = (label, value, gold) => {
+    ctx.textAlign = 'left'; ctx.fillStyle = '#8d8674'; ctx.font = '28px sans-serif';
+    ctx.fillText(label, 100, y);
+    ctx.textAlign = 'right'; ctx.fillStyle = gold ? '#e8cf8f' : '#f5efe0';
+    ctx.font = (gold ? 'bold ' : '') + '30px sans-serif';
+    ctx.fillText(value, W - 100, y); y += 58;
+  };
+  const section = text => {
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e8cf8f'; ctx.font = 'bold 24px sans-serif';
+    ctx.fillText(text, 100, y); y += 44;
+  };
+  row('藝名', d.name); row('店家', d.store); row('週期', d.dateRange);
+  y += 14; section('每日節數');
+  const cellW = (W - 200 - 36) / 7;
+  d.daily.forEach((val, i) => {
+    const x = 100 + i * (cellW + 6);
+    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(x, y, cellW, 96);
+    ctx.strokeStyle = '#2c2820'; ctx.strokeRect(x, y, cellW, 96);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#8d8674'; ctx.font = '22px sans-serif';
+    ctx.fillText('週' + days[i], x + cellW / 2, y + 36);
+    ctx.fillStyle = val ? '#e8cf8f' : '#5d5747'; ctx.font = 'bold 34px sans-serif';
+    ctx.fillText(val ? String(val) : '休', x + cellW / 2, y + 78);
+  });
+  y += 140; section('薪資計算');
+  row('總節數', d.totalUnits + ' 節');
+  row('每節檯價', money(d.price));
+  row('應領金額', money(d.subtotal));
+  if (d.deductions.length) {
+    y += 10; section('扣項明細');
+    d.deductions.forEach(item => row(item.name, '-' + money(item.amount)));
+    row('扣項合計', '-' + money(d.totalDeduction));
+  }
+  y += 16;
+  ctx.fillStyle = '#3a3122'; ctx.fillRect(90, y, W - 180, 2); y += 72;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#f5efe0'; ctx.font = 'bold 34px sans-serif';
+  ctx.fillText('實領金額', 100, y);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#e8cf8f'; ctx.font = 'bold 56px sans-serif';
+  ctx.fillText(money(d.net), W - 100, y); y += 86;
+  if (d.note) row('備註', d.note);
+  ctx.fillStyle = '#3a3122'; ctx.fillRect(90, y, W - 180, 2);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#c9a45c'; ctx.font = '24px sans-serif';
+  ctx.fillText('✦', W / 2, y + 8); y += 70;
+  ctx.fillStyle = '#e8cf8f'; ctx.font = 'bold 34px sans-serif';
+  ctx.fillText('辛 苦 囉 ！', W / 2, y); y += 54;
+  ctx.fillStyle = '#a79d86'; ctx.font = '27px sans-serif';
+  ctx.fillText('現在的努力，都是未來的果實', W / 2, y); y += 50;
+  ctx.fillText('加油！愛自己！', W / 2, y); y += 76;
+  const link = document.createElement('a');
+  link.download = `小信家薪資單-${d.name}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+init();
+    </script>
 </body>
 </html>
