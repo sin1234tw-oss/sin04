@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
     <title>小信家 - 薪資系統</title>
     <style>
 body { background:radial-gradient(ellipse 90% 55% at 50% -5%, #241d10 0%, #0b0a08 55%, #060605 100%); background-attachment:fixed; color:#ece7db; font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; margin:0; padding:12px 10px 20px; display:flex; justify-content:center; }
@@ -69,7 +69,20 @@ pre { white-space:pre-wrap; font-size:14px; line-height:1.8; color:#ece7db; padd
 .history-del { margin-top:10px; background:none; border:1px solid #2c2820; color:#8d8674; border-radius:4px; padding:6px 14px; font-size:12px; letter-spacing:1px; cursor:pointer; font-family:inherit; }
 .history-empty { text-align:center; color:#8d8674; font-size:14px; letter-spacing:2px; padding:28px 0; }
 .footer { text-align:center; font-size:13px; letter-spacing:3px; color:#bfa05a; margin-top:16px; }
-    </style>
+    
+/* 自動適配各手機螢幕＋防點輸入放大 */
+html{font-size:clamp(13px,3.9vw,16px);-webkit-text-size-adjust:100%}
+body{max-width:100vw;overflow-x:hidden}
+img,video{max-width:100%}
+textarea,select{font-size:16px!important}
+#popMask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+#popBox{width:100%;max-width:340px;background:linear-gradient(165deg,#1c1913,#100e0a);border:1px solid #4a3f28;border-radius:14px;padding:18px 16px;text-align:center;box-sizing:border-box;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#popTitle{color:#e9d8a6;letter-spacing:2px;font-size:14px;margin-bottom:12px}
+#popInput{width:100%;font-size:18px;text-align:center;padding:12px;background:#0c0b09;border:1px solid #4a3f28;color:#f3eee3;border-radius:9px;box-sizing:border-box}
+#popBtns{display:flex;gap:8px;margin-top:14px}
+#popBtns button{flex:1;margin:0;padding:11px;font-size:15px;border:none;border-radius:999px;background:linear-gradient(100deg,#9a7b3f,#e9d8a6 45%,#c9a45c 70%,#8a6d35);color:#1c1505;font-weight:700;letter-spacing:2px;width:auto}
+#popCancel{background:transparent!important;color:#d8c08a!important;border:1px solid #4a3f28!important}
+</style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="薪資單"></head>
 <body>
 
@@ -685,5 +698,42 @@ function captureBill() {
 }
 init();
     </script>
+
+<div id="popMask"><div id="popBox"><div id="popTitle">輸入</div><input id="popInput"><div id="popBtns"><button id="popCancel" type="button">取消</button><button id="popOk" type="button">確定</button></div></div></div>
+<script>
+(function(){
+ if(window.__popDone)return;window.__popDone=1;
+ var cur=null,mask=document.getElementById('popMask'),inp=document.getElementById('popInput'),ttl=document.getElementById('popTitle');
+ function openPop(el){
+   cur=el;
+   ttl.textContent=el.placeholder||el.getAttribute('aria-label')||'輸入';
+   inp.value=el.value||'';
+   inp.type=(el.type==='password')?'password':'text';
+   inp.inputMode=el.inputMode||((el.type==='number'||el.type==='tel')?'decimal':'text');
+   mask.style.display='flex';
+   setTimeout(function(){inp.focus();try{inp.select()}catch(e){}},60);
+ }
+ function closePop(){mask.style.display='none';cur=null}
+ document.getElementById('popOk').onclick=function(){
+   if(cur){cur.value=inp.value;
+     cur.dispatchEvent(new Event('input',{bubbles:true}));
+     cur.dispatchEvent(new Event('change',{bubbles:true}));
+     cur.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+   }
+   closePop();
+ };
+ document.getElementById('popCancel').onclick=closePop;
+ mask.onclick=function(e){if(e.target===mask)closePop()};
+ inp.onkeydown=function(e){if(e.key==='Enter')document.getElementById('popOk').click()};
+ document.addEventListener('click',function(e){
+   var el=e.target;
+   if(!el||el.tagName!=='INPUT')return;
+   if(el.id==='popInput')return;
+   if(['checkbox','radio','file','date','time','hidden','range','color','submit','button'].indexOf(el.type)>-1)return;
+   if(el.dataset&&el.dataset.nopop)return;
+   e.preventDefault();el.blur();openPop(el);
+ },true);
+})();
+</script>
 </body>
 </html>
